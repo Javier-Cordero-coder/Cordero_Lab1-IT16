@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caesar Cipher Lab Exam</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-lock"></i> Caesar Cipher Encryption/Decryption</h1>
+            <p class="subtitle">Lab Exam - IT16 | Shift letters while keeping spaces, numbers, and symbols unchanged</p>
+        </header>
+
+        <div class="main-content">
+            <section class="input-section">
+                <h2><i class="fas fa-user-graduate"></i> Student Information</h2>
+                <div class="input-group">
+                    <div class="input-field">
+                        <label for="fullName"><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" id="fullName" placeholder="Enter your full name (e.g., Juan Dela Cruz)">
+                    </div>
+
+                    <div class="input-field">
+                        <label for="yearLevel"><i class="fas fa-graduation-cap"></i> Year Level</label>
+                        <select id="yearLevel">
+                            <option value="">Select Year Level</option>
+                            <option value="1">1st Year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                            <option value="4">4th Year</option>
+                        </select>
+                    </div>
+
+                    <div class="input-field">
+                        <label for="course"><i class="fas fa-book"></i> Course</label>
+                        <select id="course">
+                            <option value="">Select Course</option>
+                            <option value="BSIT">BSIT - Bachelor of Science in Information Technology</option>
+                            <option value="BSCS">BSCS - Bachelor of Science in Computer Science</option>
+                            <option value="BSIS">BSIS - Bachelor of Science in Information Systems</option>
+                            <option value="BSCpE">BSCpE - Bachelor of Science in Computer Engineering</option>
+                        </select>
+                    </div>
+
+                    <div class="input-field">
+                        <label for="shiftN"><i class="fas fa-key"></i> Shift Key N (1-25)</label>
+                        <input type="number" id="shiftN" min="1" max="25" value="3" placeholder="Enter a number 1-25">
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button id="combineBtn" class="btn combine-btn">
+                        <i class="fas fa-link"></i> Combine Information
+                    </button>
+                </div>
+            </section>
+
+            <section class="combined-section">
+                <h2><i class="fas fa-file-alt"></i> Combined Plaintext</h2>
+                <div class="output-display" id="combinedText">
+                    <p class="placeholder">Your combined information will appear here</p>
+                </div>
+            </section>
+
+            <section class="cipher-section">
+                <h2><i class="fas fa-code"></i> Caesar Cipher Operations</h2>
+                <div class="button-group">
+                    <button id="encryptBtn" class="btn encrypt-btn">
+                        <i class="fas fa-lock"></i> Encrypt Text
+                    </button>
+                    <button id="decryptBtn" class="btn decrypt-btn">
+                        <i class="fas fa-unlock"></i> Decrypt Text
+                    </button>
+                </div>
+
+                <div class="results-container">
+                    <div class="result-box">
+                        <h3><i class="fas fa-lock"></i> Ciphertext (Encrypted Result)</h3>
+                        <div class="output-display" id="encryptedText">
+                            <p class="placeholder">Encrypted result will appear here</p>
+                        </div>
+                    </div>
+
+                    <div class="result-box">
+                        <h3><i class="fas fa-unlock"></i> Plaintext (Decrypted Result)</h3>
+                        <div class="output-display" id="decryptedText">
+                            <p class="placeholder">Decrypted result will appear here</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="explanation-section">
+                <h2><i class="fas fa-info-circle"></i> How Caesar Cipher Works</h2>
+                <div class="explanation-box">
+                    <p>Caesar Cipher is a simple substitution cipher where each letter in the plaintext is shifted by a
+                        fixed number of positions down the alphabet.</p>
+                    <ul>
+                        <li><strong>Encryption Formula:</strong> E = (X + N) % 26 (Shift letters forward by N positions)
+                        </li>
+                        <li><strong>Decryption Formula:</strong> D = (X - N) % 26 (Shift letters backward by N
+                            positions)</li>
+                        <li>Only A-Z letters are shifted. Spaces, numbers, and symbols remain unchanged.</li>
+                        <li>Example with N=3: A → D, B → E, C → F, etc.</li>
+                    </ul>
+                    <p class="test-example"><strong>Test Example (N=3):</strong> "ALICE | 1 | BSIT" becomes "DOLFH | 1 |
+                        EVLW"</p>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p>IT16 Lab Exam - Caesar Cipher Implementation | Uses only HTML, CSS, and JavaScript</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
